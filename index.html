@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Nitro 🎁</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1e1f22;font-family:system-ui,sans-serif;color:#fff;padding:16px}
+  .card{background:#313338;border-radius:12px;padding:28px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 8px 30px #0008}
+  h1{font-size:22px;margin:0 0 8px}
+  p{color:#b5bac1;margin:0 0 18px;font-size:15px}
+  button{border:0;border-radius:8px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(90deg,#ff73fa,#5865f2)}
+  input{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#1e1f22;color:#fff;font-size:16px;margin-bottom:14px}
+  .hidden{display:none}
+  #prank{text-align:left}
+  #prank .msg{background:#2b2d31;border-radius:8px;padding:14px;line-height:1.5;font-size:15px;word-break:break-word}
+  #prank .big{font-size:26px;text-align:center;margin-bottom:12px}
+  .tag{color:#c9cdfb;background:#5865f244;border-radius:4px;padding:0 4px}
+  .small{font-size:12px;color:#80848e;margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- Step 1 -->
+  <div id="s1">
+    <h1>🎁 You got a gift!</h1>
+    <p>Tap below to claim your reward.</p>
+    <button id="nitroBtn">NITRO</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="s2" class="hidden">
+    <h1>Enter your username</h1>
+    <p>Type it in and press OK.</p>
+    <input id="user" placeholder="@username" autocomplete="off">
+    <button id="okBtn">OK</button>
+  </div>
+
+  <!-- Step 3: the prank -->
+  <div id="prank" class="hidden">
+    <div class="big">🤡 GOTCHA! 🤡</div>
+    <div class="msg">
+      Yo, if <span class="tag">@fucktext</span> is head staff and you are the owner
+      <span class="tag">@12345676789</span> and I am a staff, why is the cat walking straight and
+      the water falling so fast, so the world will grow new fruit and eat, so Jupiter will eat
+      something and kids will die, so the earth will start over again.
+      <br><br>
+      <b>AND <span id="who">KIRA</span> DUMB</b> 😂
+    </div>
+    <div class="small">This was just a prank. Nothing was sent or saved. 😄</div>
+  </div>
+
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  $('nitroBtn').onclick = () => { $('s1').classList.add('hidden'); $('s2').classList.remove('hidden'); $('user').focus(); };
+  $('okBtn').onclick = () => {
+    if (!$('user').value.trim()) { $('user').focus(); return; }
+    $('s2').classList.add('hidden');
+    $('prank').classList.remove('hidden');
+  };
+</script>
+</body>
+</html>
